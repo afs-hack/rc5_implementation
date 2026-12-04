@@ -133,8 +133,8 @@ def decrypt(w, r, b, cipher, key):
             A = A ^ B
         B = bit_sub(B, s[1])
         A = bit_sub(A, s[0])
-        m_arr.insert(0,B)
-        m_arr.insert(0,A)
+        m_arr.append(A)
+        m_arr.append(B)
     message = bitarray()
     for m in m_arr:
         message += m
@@ -153,10 +153,10 @@ if __name__ == "__main__":
         r = int(sys.argv[2])
         b = int(sys.argv[3])
     else:
-        print("Using default values 32/16/7\n")
+        print("Using default values 32/12/16\n")
         w = 32
-        r = 16
-        b = 7
+        r = 12
+        b = 16
     while True:
         menu = input("Select Mode:\n" \
         "1) Encrypt Message\n" \
